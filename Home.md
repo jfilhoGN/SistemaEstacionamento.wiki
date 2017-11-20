@@ -2,7 +2,7 @@
 
 Este projeto da disciplina de Computação Física tem como objetivo o estudo e a prática da união entre a parte física da computação (Microcontrolador Arduino, sensores e atuadores) com ferramentas de desenvolvimento tanto **gráfica** e _web_.
 
-A organização do projeto foi realizado em parte do Cliente (interface _web_ para visualização das vagas que estão disponíveis e ocupadas no estacionamento), parte do Administrador (interface gráfica onde o administrador do estacionamento tem controle sobre o número de vagas total, vagas ocupadas e a renda por período do estacionamento) e por fim a parte Física que é a explicação do funcionamento do microcontrolador e dos sensores e atuadores. Para melhor exemplificação abaixo tem a figura explicando como foi feito essa divisão.
+A organização do projeto foi realizado em parte do [Cliente](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/Cliente) (interface _web_ para visualização das vagas que estão disponíveis e ocupadas no estacionamento), parte do [Administrador](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/Administrador) (interface gráfica onde o administrador do estacionamento tem controle sobre o número de vagas total, vagas ocupadas e a renda por período do estacionamento) e por fim a parte [Física](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/F%C3%ADsica) que é a explicação do funcionamento do microcontrolador e dos sensores e atuadores. Para melhor exemplificação abaixo tem a figura explicando como foi feito essa divisão.
 
 ![Funcionamento do Projeto](https://i.imgur.com/ZYOXVL0.jpg)
 
