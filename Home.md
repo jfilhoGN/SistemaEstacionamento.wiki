@@ -2,6 +2,10 @@
 
 Este projeto da disciplina de Computação Física tem como objetivo o estudo e a prática da união entre a parte física da computação (Microcontrolador Arduino, sensores e atuadores) com ferramentas de desenvolvimento tanto **gráfica** e _web_.
 
+A organização do projeto foi realizado em parte do Cliente (interface _web_ para visualização das vagas que estão disponíveis e ocupadas no estacionamento), parte do Administrador (interface gráfica onde o administrador do estacionamento tem controle sobre o número de vagas total, vagas ocupadas e a renda por período do estacionamento) e por fim a parte Física que é a explicação do funcionamento do microcontrolador e dos sensores e atuadores. Para melhor exemplificação abaixo tem a figura explicando como foi feito essa divisão.
+
+(COLOCAR FIGURA AQUI)
+
 Para o entendimento deste projeto é importante ter o conhecimento das seguintes linguagens de programação bem como as seguintes ferramentas:
 * Linguagem de Programação _C_ (Arduino) e _Python_ (Para implementação da parte **gráfica** e _web_);
 * [Arduino IDE](https://www.arduino.cc/en/main/software)
