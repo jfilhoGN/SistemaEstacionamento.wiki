@@ -33,4 +33,88 @@ if __name__ == '__main__':
     debug=True
 	)
 ```
+Inicializado o endereço e a porta que será usado pelo cliente, configuramos os caminhos que o programa tem que satisfazer o usuário, como a aplicação cliente tem como objetivo somente mostrar para o cliente as vagas livres e ocupados, escolhemos apresentar na página principal, caso haja outras páginas, deve-se criar funções que atendam as páginas subsequentes.
 
+Primeiro marcamos com uma anotação que esta função será utilizado como a padrão ou raiz (*/*), e que será aceito método *GET* na pagina, então quando o usuário digitar ```http://localhost:5000/```, o programa realizara uma conexão com o banco de dados e será realizado um *select* para ver quais vagas estão ocupadas e livres no momento do acesso, para ser demonstrado para o usuário de uma maneira intuitiva é usado o método ```render_template``` que retorna para o cliente uma pagina intuitiva, esta pagina é apresentado na primeira figura da Wiki Cliente. Contudo esta pagina também deve ser criado pelo desenvolvedor, abaixo estaremos explicando como foi realizado a página em html.
+
+```python
+@app.route('/', methods = ['GET'])
+def index():
+	cur = mysql.connection.cursor()
+	cur.execute("SELECT nomeVaga, ocupada from Vaga")
+	data = cur.fetchall()
+	return render_template('index.html', data = data)
+```
+
+EXPLICAR HTML 
+
+```html
+<!DOCTYPE HTML>
+<html>
+	<head>
+		
+		<title>Sistema de Gestão de Estacionamento</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+[...code...]
+
+       </head>
+	<body>
+		<h1>Sistema de Gestão de Estacionamento</h1>
+		<table id="table_id"  border="1" cellpadding="5" cellspacing="5">
+			{% for row in data %}
+			    <tr>
+			    {% for d in row %}
+			        <td id="tabela" class="y_n">{{ d }}</td>
+			    {% endfor %}
+			    </tr>
+			{% endfor %} 
+			</table>
+			<p id="demo"></p>
+
+[...code...]
+            </body>
+
+</html>
+```
+
+PARTE JAVASCRIPT 
+
+```javascript 
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.4/jquery.js"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+			    $('#table_id td.y_n').each(function(){
+			        if ($(this).text() == '0') {
+			            $(this).css('background-color','#09FF00');
+			        }
+			        else if ($(this).text() == '1') {
+			            $(this).css('background-color','#FF0000');
+			        }
+			        else{
+			        	$(this).css('background-color','#BFBFBF');
+			        }
+			    });
+			});
+		</script>
+[...code...]
+<script type="text/javascript" src="http://www.datejs.com/build/date.js"></script>
+		<script>
+		     var time = new Date().getTime();
+		     $(document.body).bind("mousemove keypress", function(e) {
+		         time = new Date().getTime();
+		     });
+		     function refresh() {
+		         if(new Date().getTime() - time >= 10000) 
+		             window.location.reload(true);
+		         else 
+		             setTimeout(refresh, 10000);
+		     }
+		    document.getElementById("demo").innerHTML = "Atualizado por último em: " + (new Date().toString("hh:mm:ss tt"));
+		     setTimeout(refresh, 10000);
+		</script>
+```
