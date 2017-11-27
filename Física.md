@@ -42,7 +42,7 @@ Primeiramente foi incluído a biblioteca *Ultrasonic.h*, está biblioteca é uti
 
 As linhas subsequentes são de inicialização do sensor ultrassônico, os primeiros ```#define ``` especificam em qual porta do arduino se encontra conectado o respectivo pino do sensor ultrassônico. Em nosso projeto por exemplo o primeiro sensor tinha conectado o pino *echo* na porta 24 do arduino, bem como o pino *trigger* se encontra conectado na porta 25 do arduino, o mesmo ocorre para o segundo sensor. Caso não esteja lembrado esses pinos são mostrados na imagem onde ensinamos a conexão entre os sensores ultrassônicos e o arduino. Após a inicialização dos pinos foi inicializado os sensores, também foi criado duas variáveis *boolean* que irão nos dizer se o sensor está ativo (True) ou não (False).  
 
-```
+```c++
 #include <Ultrasonic.h>
  
 //Define os pinos para o trigger e echo
@@ -60,7 +60,7 @@ bool sensor2 = false;
 
 Com a inicialização do sensor ultrassônico, também inicializamos os LEDS nas portas 10 e 11 respectivamente, o valor *OUTPUT* significa que será de saída, dessa forma o LED estará ligando.
 
-```
+```c++
 void setup()
 {
   Serial.begin(9600);
@@ -71,7 +71,7 @@ void setup()
 
 O restante do código representa o *loop* que é a execução do programa em nosso microcontrolador. Primeiro declaramos duas variáveis que estarão recebendo da biblioteca *Ultrasonic.h* a distância do objeto em milímetros, após isto serão realizados também pela biblioteca a conversão de milímetros para centímetros, sendo esse valor essencial para nosso projeto, pois calculamos se a vaga está ocupada se o objeto que aqui é o carro estiver a 10 centímetros do sensor. Após as conversões é feita a lógica dos dois sensores sendo que se o objeto estiver a menos de 10 centímetros do sensor e este não estiver sendo usado (false) então acendemos o LED através do parâmetro ```digitalWrite(10,HIGH);``` e assim toda a lógica acontece em caso o sensor estiver ativo (true) e a distância ser mais que 10 centímetros, então o LED é desligado. Esta lógica também é feita para o segundo sensor.
 
-```
+```c++
 void loop()
 {
   //Le as informacoes do sensor, em cm e pol
