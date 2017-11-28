@@ -46,7 +46,7 @@ def index():
 	return render_template('index.html', data = data)
 ```
 
-EXPLICAR HTML 
+A partir da função *render_template()* realizamos a chamada para apresentação de um *front-end* para o cliente. Este *front-end* foi feito em *HTML* de uma forma simples para melhor entendimento do funcionamento da parte cliente. No desenvolvimento da parte cliente em *HTML*, a parte mais importante é a criação da tabela que simula as vagas, e o código em *PHP* que varre a seleção feita na parte do *webservices* e aplica sobre o *HTML*
 
 ```html
 <!DOCTYPE HTML>
@@ -81,8 +81,9 @@ EXPLICAR HTML
 
 </html>
 ```
+Já a parte em *Javascript* consiste de dois scripts, sendo o primeiro apresentado que aplica a cor vermelha e verde nos valores 0 e 1, respectivamente dizendo que 0 está livre e assim a cor verde e 1 que está ocupado assim sendo a cor vermelha.
 
-PARTE JAVASCRIPT 
+O segundo script realiza chamadas coletando o horário dessa chamada e realizando novamente esta chamada a cada 20 segundos, desta forma obrigando a página atualizar a cada 20 segundos, deixando para o cliente um aviso de quando a página está atualiza e também se há vagas no estacionamento.
 
 ```javascript 
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.4/jquery.js"></script>
@@ -118,3 +119,5 @@ PARTE JAVASCRIPT
 		     setTimeout(refresh, 10000);
 		</script>
 ```
+
+**[Conhecendo a parte Física do Projeto](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/F%C3%ADsica)**
