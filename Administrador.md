@@ -115,7 +115,7 @@ def tela_login(self):
 			self.login.geometry('800x460')
 			self.login.configure(background='#B0AEAE')
 ```
-ESCREVER SOBRE A FUNÇÃO REFRESH
+O método *refresh* tem como objetivo atualizar a lista de vagas ocupadas de nosso sistema Administrador, seu funcionamento consiste em primeiramente deletar todos os valores que estão na *Listbox* e depois realizar o procedimento de seleção e contagem de quantas vagas estão ocupadas e com esses valores é apresentado novamente na *Listbox*, uma função interessante que existe na biblioteca *Tkinter* é a *after*, o objetivo desta função é realizar dentro do laço principal do programa (*mainloop*) um novo laço que fica realizando a função de tempos em tempos, aqui em nosso programa de 1 e 1 segundo.
 
 ```python
 		def refresh(self):
@@ -135,7 +135,8 @@ ESCREVER SOBRE A FUNÇÃO REFRESH
 			db.close()
 			self.login.after(1000,self.refresh)
 ```
-ESCREVER SOBRE A FUNÇÃO RENDA DIARIA
+
+Já o método *renda_diaria_tela()* tem como objetivo realizar a atualização e o cálculo da renda que o administrador do estacionamento terá com seu estacionamento. Para realizar esta conta realizamos uma seleção contando todas as vagas que foram utilizadas em um determinado mês, e a partir desta seleção é realizada a multiplicação pelo valor da vaga. Para que este método seja utilizado, na tela de gerenciamento o administrador deve clicar o botão *Renda Diária* e este retornara atualizado o lucro com o estacionamento.
 
 ```python
 		def renda_diaria_tela(self):
@@ -156,7 +157,7 @@ ESCREVER SOBRE A FUNÇÃO RENDA DIARIA
 
 ![Tela adicionar vagas](https://i.imgur.com/cZny44Z.png)
 
-Escrever sobre a tela de adicionar vagas
+Continuando sobre as telas, foi criado uma tela para que o administrador adicione as vagas do seu estacionamento, bem como o valor da vaga e o local enumerado desta vaga. A partir desta adição que é realizado todo o processo do software administrador. Seu funcionamento é bem simples, consistindo de *inputs* e a partir dos valores enviados pelo administrador é realizado a ação de clicar no botão *OK* e o mesmo ativa o método *update_adicionar*.
 
 ```python
 def tela_adicionar(self):
@@ -174,7 +175,8 @@ def tela_adicionar(self):
 			adicionar_vagas.geometry('400x260')
 			adicionar_vagas.configure(background='#B0AEAE')
 ```
-ESCREVER SOBRE A FUNÇAO UPDATE ADICIONAR
+
+A partir do click em *OK* por parte do administrador é criado um evento que realiza a inserção dos valores digitados e adicionado no banco de dados, mais precisamente na tabela *Vaga*, se a inserção for correta é enviado uma mensagem dizendo que teve êxito na inserção.
 
 ```python
 		def update_adicionar(self):
@@ -198,7 +200,11 @@ ESCREVER SOBRE A FUNÇAO UPDATE ADICIONAR
 			db.close()
 ```
 
-ESCREVER SOBRE A FUNCAO LEITURA_ARDUINO
+Um dos métodos mais importantes de todo o projeto. Este método consiste em toda a estrutura lógica do sistema, seu objetivo é enviar os dados do microcontrolador para o banco de dados. Para uma melhor aprendizado dividiremos esse código em duas partes.
+
+A primeira parte consiste de todo o código antes do *While True*. Essa primeira parte são as inicializações do método, como a criação da conexão com o banco de dados, declaração de variáveis que serão utilizados e também da conexão com o microcontrolador, essa conexão é feita pela biblioteca *Serial*.
+
+A segunda parte consiste do *While True* onde dentro deste laço de repetição é realizada a coleta dos valores vindo do arduino. As primeiras modificações no banco de dados são feitos, onde quando o carro entrar na vaga de estacionamento, aplicamos o valor *1* para a coluna ocupada na tabela Vaga, o mesmo acontece em ambos os sensores (no caso 2 sensores). Após aplicar o valor 1 para a vaga que esteja sendo usada, realizamos uma lógica de inserção do horário da vaga juntamente com o identificador daquela vaga que está sendo usada, está lógica é igualmente aplicada para os dois sensores. 
 
 ```python
 def leitura_arduino(self):
