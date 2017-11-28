@@ -14,3 +14,5 @@ Para o entendimento deste projeto é importante ter o conhecimento das seguintes
 * [MySQL](https://www.mysql.com/): Sistema gerenciador de banco de dados relacional de código aberto.
 
 O código completo da implementação do Sistema de Gerenciamento de Estacionamento se encontra no perfil do [GitHub](https://github.com/jfilhoGN/SistemaEstacionamento)
+
+**[Conhecendo a parte Administrador do projeto](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/Administrador)** 
