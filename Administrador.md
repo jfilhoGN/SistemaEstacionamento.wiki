@@ -314,4 +314,4 @@ def leitura_arduino(self):
 						db.commit()
 					a3estaOcupada = 0
 ``` 
-
+**[Conhecendo a parte Cliente do Projeto](https://github.com/jfilhoGN/SistemaEstacionamento/wiki/Cliente)**
