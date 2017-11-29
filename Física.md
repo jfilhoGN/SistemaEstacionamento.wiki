@@ -125,4 +125,4 @@ Nosso arduino envia para um servidor local avisando que o sensor da respectiva v
 
 Abaixo segue a imagem do protótipo final da parte física do estacionamento, como a maquete do estacionamento.
 
-(COLOCAR A IMAGEM DA MAQUETE) 
+![Maquete](http://imageshack.com/a/img922/2345/BkdmXx.jpg)
